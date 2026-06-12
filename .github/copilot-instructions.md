@@ -1,0 +1,11 @@
+- Stack: TypeScript everywhere, strict mode on. Node 20+.
+- This is a two-repo system: `frontend` (UI only) and `backend` (CRM service + channel service).
+- The frontend NEVER contains business logic, database access, or LLM calls. It only calls the CRM API through the typed client in lib/api.ts. If a task seems to need logic in the frontend, stop and flag it.
+- The channel service NEVER touches the database and knows nothing about campaigns, segments, or customers. It receives a send request, simulates outcomes, and calls back. That is all.
+- All business logic, DB access, the agent, and attribution live in the CRM service only.
+- Validate every API request body with Zod. Reject invalid input with a 400.
+- Error response shape is always { "error": { "code": string, "message": string } }.
+- Never commit secrets. All URLs and API keys come from environment variables.
+- Do not edit files outside the folders named in the current task. If a change elsewhere seems needed, list it instead of making it.
+- Match the existing folder structure and naming. Do not introduce new top-level folders without being asked.
+- Full contract and architecture are in docs/engineering-spec.md — read it before generating code.
